@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -40,28 +40,6 @@
         'maps'      => 'https://maps.app.goo.gl/RTR6tMLvEJDB9bpTA',
     ];
 
-    $doughnuts = [
-        ['name' => 'Kampoeng', 'price' => '7k', 'desc' => '(Potato donut, icing sugar)'],
-        ['name' => 'Keju Parut', 'price' => '10k', 'desc' => '(Potato donut, buttercream, cheddar cheese)'],
-        ['name' => 'Meises Coklat', 'price' => '7k', 'desc' => '(Potato donut, buttercream, chocolate meises)'],
-        ['name' => 'Meises Rainbow', 'price' => '7k', 'desc' => '(Potato donut, buttercream, colorful meises)'],
-        ['name' => 'Kampoeng', 'price' => '7k', 'desc' => '(Potato donut, icing sugar)'],
-        ['name' => 'Keju Parut', 'price' => '10k', 'desc' => '(Potato donut, buttercream, cheddar cheese)'],
-        ['name' => 'Meises Coklat', 'price' => '7k', 'desc' => '(Potato donut, buttercream, chocolate meises)'],
-        ['name' => 'Meises Rainbow', 'price' => '7k', 'desc' => '(Potato donut, buttercream, colorful meises)'],
-    ];
-
-    $drinks = [
-        ['name' => 'Kopsu Sejahtera', 'price' => '25k', 'desc' => '(Double espresso, fresh milk, creme sauce)'],
-        ['name' => 'Kopsu Nera', 'price' => '23k', 'desc' => '(Single espresso, fresh milk, palm sugar)'],
-        ['name' => 'Kopsu Karamel', 'price' => '25k', 'desc' => '(Single espresso, fresh milk, caramel sauce, caramel flavour)'],
-        ['name' => 'Kopsu Kokoa', 'price' => '25k', 'desc' => '(Single espresso, fresh milk, chocolate sauce, vanilla flavour)'],
-        ['name' => 'Kopsu Sejahtera', 'price' => '25k', 'desc' => '(Double espresso, fresh milk, creme sauce)'],
-        ['name' => 'Kopsu Nera', 'price' => '23k', 'desc' => '(Single espresso, fresh milk, palm sugar)'],
-        ['name' => 'Kopsu Karamel', 'price' => '25k', 'desc' => '(Single espresso, fresh milk, caramel sauce, caramel flavour)'],
-        ['name' => 'Kopsu Kokoa', 'price' => '25k', 'desc' => '(Single espresso, fresh milk, chocolate sauce, vanilla flavour)'],
-    ];
-
     // Otomatis ambil HANYA file foto yang berawalan IMG2026 dari public/assets/images
     $placeFiles = glob(public_path('assets/images/IMG2026*')) ?: [];
     sort($placeFiles);
@@ -78,7 +56,7 @@
         <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
             <!-- Kiri: Logo + Navigasi -->
             <div class="flex items-center gap-8 md:gap-16">
-                <a href="#" class="shrink-0">
+                <a href="{{ route('home') }}" class="shrink-0">
                     <img src="{{ asset('assets/images/logo-sejahtera.png') }}" alt="Sejahtera Doughnut Logo" class="h-12 md:h-14 w-auto object-contain">
                 </a>
 
@@ -100,7 +78,8 @@
                         </div>
                     </div>
 
-                    <a href="#menu" class="hover:opacity-75 transition">Menu</a>
+                    <!-- Klik Menu -> Pindah ke halaman All Menu di tab yang sama -->
+                    <a href="{{ route('menu') }}" class="hover:opacity-75 transition">Menu</a>
                     <a href="#outlet" class="hover:opacity-75 transition">Outlet</a>
                 </nav>
             </div>
@@ -124,7 +103,7 @@
         <!-- Mobile Menu Panel -->
         <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-sejahtera/15 px-6 py-4 space-y-3 text-lg font-bold">
             <a href="#open-hour" class="block py-1 hover:opacity-75">About Us (Open Hour)</a>
-            <a href="#menu" class="block py-1 hover:opacity-75">Menu</a>
+            <a href="{{ route('menu') }}" class="block py-1 hover:opacity-75">Menu</a>
             <a href="#our-place" class="block py-1 hover:opacity-75">Our Place</a>
             <a href="#outlet" class="block py-1 hover:opacity-75">Outlet</a>
         </div>
@@ -220,74 +199,76 @@
         </div>
     </section>
 
-    <!-- ==================== MENU SECTION ==================== -->
+    <!-- ==================== MENU HIGHLIGHT SECTION ==================== -->
     <section id="menu" class="max-w-6xl mx-auto px-6 md:px-10 py-10 scroll-mt-24">
         <!-- Header Menu -->
-        <div class="text-center mb-10">
+        <div class="text-center mb-12">
             <div class="w-72 md:w-96 h-[2px] bg-sejahtera mx-auto mb-5"></div>
             <h2 class="text-4xl md:text-5xl font-bold text-sejahtera">Menu</h2>
-            <div class="w-56 md:w-72 h-[2px] bg-sejahtera mx-auto mt-5"></div>
         </div>
 
-        <!-- SUBSECTION: DOUGHNUT -->
-        <div class="mb-16">
-            <h3 class="text-2xl md:text-3xl font-semibold text-center text-sejahtera mb-10">Doughnut</h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                @foreach ($doughnuts as $item)
-                    <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
-                        <div class="relative flex items-center justify-center mb-3 pt-1">
-                            <img src="{{ asset('assets/images/icon-doughnut.png') }}" alt="{{ $item['name'] }}"
-                                 class="w-24 h-24 object-contain">
-                            <span class="absolute right-1 bottom-0 text-2xl md:text-3xl font-bold text-sejahtera rotate-6">
-                                {{ $item['price'] }}
-                            </span>
-                        </div>
-
-                        <div>
-                            <h4 class="text-2xl font-bold text-sejahtera leading-tight">{{ $item['name'] }}</h4>
-                            <p class="text-xs md:text-sm text-sejahtera/90 mt-2 leading-snug">
-                                {{ $item['desc'] }}
-                            </p>
-                        </div>
+        <!-- Baris 1: 4 Doughnut Highlight -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-8">
+            @foreach ($doughnuts as $item)
+                <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
+                    <div class="relative flex items-center justify-center mb-3 pt-1">
+                        <img src="{{ asset('assets/images/' . $item->img) }}" alt="{{ $item->name }}" loading="lazy"
+                             class="w-28 h-28 object-cover rounded-2xl">
+                        <span class="absolute right-1 bottom-0 text-2xl md:text-3xl font-bold text-sejahtera rotate-6">
+                            {{ $item->price }}
+                        </span>
                     </div>
-                @endforeach
-            </div>
+
+                    <div>
+                        <h4 class="text-2xl font-bold text-sejahtera leading-tight">{{ $item->name }}</h4>
+                        <p class="text-xs md:text-sm text-sejahtera/90 mt-2 leading-snug">
+                            {{ $item->desc }}
+                        </p>
+                    </div>
+                </div>
+            @endforeach
         </div>
 
-        <!-- Garis Pemisah Doughnut & Drinks -->
-        <div class="w-56 md:w-72 h-[2px] bg-sejahtera mx-auto my-12"></div>
-
-        <!-- SUBSECTION: DRINKS -->
-        <div>
-            <h3 class="text-2xl md:text-3xl font-semibold text-center text-sejahtera mb-10">Drinks</h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                @foreach ($drinks as $item)
-                    <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
-                        <div class="relative flex items-center justify-center mb-3 pt-1">
-                            <img src="{{ asset('assets/images/icon-coffee.png') }}" alt="{{ $item['name'] }}"
-                                 class="w-24 h-28 object-contain">
-                            <span class="absolute right-0 bottom-1 text-2xl md:text-3xl font-bold text-sejahtera rotate-6">
-                                {{ $item['price'] }}
-                            </span>
-                        </div>
-
-                        <div>
-                            <h4 class="text-2xl font-bold text-sejahtera leading-tight">{{ $item['name'] }}</h4>
-                            <p class="text-xs md:text-sm text-sejahtera/90 mt-2 leading-snug">
-                                {{ $item['desc'] }}
-                            </p>
-                        </div>
+        <!-- Baris 2: 4 Drinks Highlight -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            @foreach ($drinks as $item)
+                <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
+                    <div class="relative flex items-center justify-center mb-3 pt-1">
+                        <img src="{{ asset('assets/images/' . $item->img) }}" alt="{{ $item->name }}" loading="lazy"
+                             class="w-24 h-32 object-cover rounded-2xl">
+                        <span class="absolute right-0 bottom-1 text-2xl md:text-3xl font-bold text-sejahtera rotate-6">
+                            {{ $item->price }}
+                        </span>
                     </div>
-                @endforeach
-            </div>
+
+                    <div>
+                        <h4 class="text-2xl font-bold text-sejahtera leading-tight">{{ $item->name }}</h4>
+                        <p class="text-xs md:text-sm text-sejahtera/90 mt-2 leading-snug">
+                            {{ $item->desc }}
+                        </p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- Tombol More -> Pindah ke halaman All Menu di tab yang sama -->
+        <div class="text-center mt-12">
+            <a href="{{ route('menu') }}"
+               class="inline-flex items-center gap-2.5 text-2xl md:text-3xl font-bold text-sejahtera hover:opacity-75 transition group">
+                <svg class="w-6 h-6 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-7 7-7-7M19 13l-7 7-7-7" />
+                </svg>
+                <span>More</span>
+                <svg class="w-6 h-6 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-7 7-7-7M19 13l-7 7-7-7" />
+                </svg>
+            </a>
         </div>
     </section>
 
     <!-- ==================== OUR PLACE SECTION ==================== -->
     @if (count($placePhotos) > 0)
-    <section id="our-place" class="w-full py-12 scroll-mt-24 overflow-hidden">
+    <section id="our-place" data-photos='@json($placePhotos)' class="w-full py-12 scroll-mt-24 overflow-hidden">
         <!-- Garis Pemisah & Judul -->
         <div class="text-center px-6 mb-10">
             <div class="w-72 md:w-96 h-[2px] bg-sejahtera mx-auto mb-8"></div>
@@ -452,7 +433,8 @@
         });
 
         // 3. Our Place Carousel Logic
-        const placePhotos = @json($placePhotos);
+        const placeSection = document.getElementById('our-place');
+        const placePhotos = placeSection ? JSON.parse(placeSection.dataset.photos) : [];
 
         if (placePhotos.length > 0) {
             let currentPlaceIndex = placePhotos.length > 1 ? 1 : 0;
@@ -495,7 +477,6 @@
                 renderPlaceCarousel(true);
             }
 
-            // Tombol panah & klik foto samping kiri/kanan sama-sama berfungsi
             prevBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 showPrevPlace();
@@ -509,7 +490,6 @@
             leftWrapper.addEventListener('click', showPrevPlace);
             rightWrapper.addEventListener('click', showNextPlace);
 
-            // Render awal saat halaman dibuka
             renderPlaceCarousel(false);
         }
     </script>
