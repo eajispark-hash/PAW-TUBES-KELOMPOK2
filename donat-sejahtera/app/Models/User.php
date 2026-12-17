@@ -12,6 +12,10 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_CUSTOMER = 'customer';
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_OWNER = 'owner';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -20,8 +24,21 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
         'password',
     ];
+
+    /**
+     * Tentukan nama route tujuan setelah login sesuai role.
+     */
+    public function dashboardRouteName(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_OWNER => 'owner.dashboard',
+            default => 'home',
+        };
+    }
 
     /**
      * The attributes that should be hidden for serialization.
