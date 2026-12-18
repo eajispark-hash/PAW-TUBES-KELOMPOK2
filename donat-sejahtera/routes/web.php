@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderManagementController;
+use App\Http\Controllers\OwnerDashboardController;
 use App\Models\Menu;
 use Illuminate\Support\Facades\Route;
 
@@ -38,11 +41,23 @@ Route::get('/signup', [AuthController::class, 'showSignup'])->name('signup');
 Route::post('/signup', [AuthController::class, 'signup'])->name('signup.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Halaman Admin & Owner (sementara bar atas + judul halaman)
-Route::get('/admin', fn () => view('admin'))
-    ->middleware(['auth', 'role:admin'])
-    ->name('admin.dashboard');
+// Halaman Admin: Kelola Menu & Transaksi
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('/', [AdminMenuController::class, 'index'])->name('admin.dashboard');
+    Route::post('/menus', [AdminMenuController::class, 'store'])->name('admin.menus.store');
+    Route::put('/menus/{menu}', [AdminMenuController::class, 'update'])->name('admin.menus.update');
+    Route::patch('/menus/{menu}/price', [AdminMenuController::class, 'updatePrice'])->name('admin.menus.updatePrice');
+    Route::delete('/menus/{menu}', [AdminMenuController::class, 'destroy'])->name('admin.menus.destroy');
+});
 
-Route::get('/owner', fn () => view('owner'))
+// Halaman Owner: Laporan Penjualan (Seminggu, Sebulan, Setahun) & Transaksi
+Route::get('/owner', [OwnerDashboardController::class, 'index'])
     ->middleware(['auth', 'role:owner'])
     ->name('owner.dashboard');
+
+// Kelola Transaksi & Penjualan Manual (Hanya Admin & Owner)
+Route::middleware(['auth', 'role:admin,owner'])->prefix('transaksi')->group(function () {
+    Route::post('/', [OrderManagementController::class, 'store'])->name('orders.store');
+    Route::put('/{order}', [OrderManagementController::class, 'update'])->name('orders.update');
+    Route::delete('/{order}', [OrderManagementController::class, 'destroy'])->name('orders.destroy');
+});

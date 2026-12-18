@@ -9,7 +9,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CartController extends Controller
@@ -187,18 +186,19 @@ class CartController extends Controller
         ]);
 
         $order = DB::transaction(function () use ($cart, $validated) {
-            $orderNumber = $this->generateOrderNumber();
-
             $order = Order::create([
-                'order_number' => $orderNumber,
+                'order_number' => Order::generateOrderNumber(),
+                'user_id' => auth()->id(),
                 'customer_name' => $validated['customer_name'],
                 'customer_phone' => $validated['customer_phone'] ?? null,
                 'order_type' => $validated['order_type'],
                 'payment_method' => $validated['payment_method'],
+                'source' => 'Web',
                 'notes' => $validated['notes'] ?? null,
                 'total_items' => $cart['total_qty'],
                 'total_price' => $cart['total_price'],
                 'status' => 'Berhasil',
+                'sold_at' => now(),
             ]);
 
             foreach ($cart['items'] as $item) {
@@ -316,16 +316,5 @@ class CartController extends Controller
         }
 
         return "menu:{$menuId}|{$ice}|{$sugar}";
-    }
-
-    private function generateOrderNumber(): string
-    {
-        $prefix = 'SD-' . now()->format('Ymd');
-
-        do {
-            $candidate = $prefix . '-' . strtoupper(Str::random(4));
-        } while (Order::where('order_number', $candidate)->exists());
-
-        return $candidate;
     }
 }

@@ -28,4 +28,27 @@ class Menu extends Model
 
         return str_contains(strtolower($raw), 'k') ? $num * 1000 : $num;
     }
+
+    /**
+     * Normalisasi input harga (misal "15000" -> "15k", "15k" -> "15k").
+     */
+    public static function normalizePriceLabel(string $input): string
+    {
+        $trimmed = trim($input);
+        $digits = (int) preg_replace('/\D/', '', $trimmed);
+
+        if ($digits <= 0) {
+            return $trimmed;
+        }
+
+        if (str_contains(strtolower($trimmed), 'k')) {
+            return $digits . 'k';
+        }
+
+        if ($digits >= 1000 && $digits % 1000 === 0) {
+            return ($digits / 1000) . 'k';
+        }
+
+        return (string) $digits;
+    }
 }

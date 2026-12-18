@@ -215,7 +215,7 @@
         <!-- Baris 1: 4 Doughnut Highlight -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-8">
             @foreach ($doughnuts as $item)
-                <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
+                <div class="bg-[#F3E4CE] border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none shadow-[0_6px_14px_-4px_rgba(36,63,142,0.18)] hover:shadow-[0_10px_20px_-4px_rgba(36,63,142,0.24)] transition-shadow">
                     <div class="relative flex items-center justify-center mb-3 pt-1">
                         <img src="{{ asset('assets/images/' . $item->img) }}" alt="{{ $item->name }}" loading="lazy"
                              class="w-28 h-28 object-cover rounded-2xl">
@@ -247,7 +247,7 @@
         <!-- Baris 2: 4 Drinks Highlight -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             @foreach ($drinks as $item)
-                <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
+                <div class="bg-[#F3E4CE] border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none shadow-[0_6px_14px_-4px_rgba(36,63,142,0.18)] hover:shadow-[0_10px_20px_-4px_rgba(36,63,142,0.24)] transition-shadow">
                     <div class="relative flex items-center justify-center mb-3 pt-1">
                         <img src="{{ asset('assets/images/' . $item->img) }}" alt="{{ $item->name }}" loading="lazy"
                              class="w-24 h-32 object-cover rounded-2xl">
@@ -300,41 +300,35 @@
             <h2 class="text-4xl md:text-5xl font-bold text-sejahtera">Our Place</h2>
         </div>
 
-        <!-- Carousel 3 Foto (Kiri redup - Tengah cerah - Kanan redup) -->
-        <div class="max-w-[1440px] mx-auto flex items-center justify-center select-none">
+        <!-- Carousel 3 Foto (Kiri redup - Tengah cerah - Kanan redup, 60fps GPU Compositor Glide) -->
+        <div id="placeCarouselStage"
+             class="relative max-w-[1440px] mx-auto h-[300px] sm:h-[390px] md:h-[490px] overflow-hidden select-none">
 
-            <!-- Foto Kiri (Brightness diturunkan + Tombol Panah Kiri) -->
-            <div id="placeLeftWrapper" class="relative w-[20%] sm:w-[27%] h-[230px] sm:h-[300px] md:h-[380px] overflow-hidden cursor-pointer group">
-                <img id="placePrevImg" src="" alt="Foto Toko Sebelumnya"
-                     class="w-full h-full object-cover brightness-50 transition-all duration-300 group-hover:brightness-[0.65]">
+            @foreach ($placePhotos as $idx => $photoUrl)
+                <div class="place-slide absolute top-1/2 left-1/2 w-[60%] sm:w-[46%] h-full overflow-hidden bg-stone-200 shadow-xl"
+                     data-index="{{ $idx }}">
+                    <img src="{{ $photoUrl }}" alt="Suasana Sejahtera Doughnut {{ $idx + 1 }}"
+                         decoding="async"
+                         class="w-full h-full object-cover pointer-events-none select-none">
+                    <div class="place-dim absolute inset-0 bg-black pointer-events-none"></div>
+                </div>
+            @endforeach
 
-                <button id="placePrevBtn" type="button" aria-label="Foto sebelumnya"
-                        class="absolute top-1/2 -translate-y-1/2 right-3 sm:right-6 md:right-8 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-stone-800 shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition">
-                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </button>
-            </div>
+            <!-- Tombol Panah Kiri -->
+            <button id="placePrevBtn" type="button" aria-label="Foto sebelumnya"
+                    class="absolute top-1/2 -translate-y-1/2 left-[12%] sm:left-[21%] z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-stone-800 shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition">
+                <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
 
-            <!-- Foto Tengah (Aktif / Brightness Normal) -->
-            <div class="relative w-[60%] sm:w-[46%] h-[300px] sm:h-[390px] md:h-[490px] overflow-hidden z-10 shadow-xl bg-stone-200">
-                <img id="placeCurrentImg" src="" alt="Suasana Sejahtera Doughnut"
-                     class="w-full h-full object-cover brightness-100 transition-opacity duration-300">
-            </div>
-
-            <!-- Foto Kanan (Brightness diturunkan + Tombol Panah Kanan) -->
-            <div id="placeRightWrapper" class="relative w-[20%] sm:w-[27%] h-[230px] sm:h-[300px] md:h-[380px] overflow-hidden cursor-pointer group">
-                <img id="placeNextImg" src="" alt="Foto Toko Berikutnya"
-                     class="w-full h-full object-cover brightness-50 transition-all duration-300 group-hover:brightness-[0.65]">
-
-                <button id="placeNextBtn" type="button" aria-label="Foto berikutnya"
-                        class="absolute top-1/2 -translate-y-1/2 left-3 sm:left-6 md:left-8 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-stone-800 shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition">
-                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
-            </div>
-
+            <!-- Tombol Panah Kanan -->
+            <button id="placeNextBtn" type="button" aria-label="Foto berikutnya"
+                    class="absolute top-1/2 -translate-y-1/2 right-[12%] sm:right-[21%] z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-stone-800 shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition">
+                <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
         </div>
     </section>
     @endif
@@ -457,63 +451,123 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // 3. Our Place Carousel Logic
-        const placeSection = document.getElementById('our-place');
-        const placePhotos = placeSection ? JSON.parse(placeSection.dataset.photos) : [];
+        // 3. Our Place Carousel Logic (60fps GPU Compositor Glide: Transform & Opacity Only)
+        const placeStage = document.getElementById('placeCarouselStage');
+        const placeSlides = placeStage ? Array.from(placeStage.querySelectorAll('.place-slide')) : [];
 
-        if (placePhotos.length > 0) {
-            let currentPlaceIndex = placePhotos.length > 1 ? 1 : 0;
-
-            const prevImg = document.getElementById('placePrevImg');
-            const currentImg = document.getElementById('placeCurrentImg');
-            const nextImg = document.getElementById('placeNextImg');
+        if (placeSlides.length > 0) {
+            const total = placeSlides.length;
+            let currentPlaceIndex = total > 1 ? 1 : 0;
             const prevBtn = document.getElementById('placePrevBtn');
             const nextBtn = document.getElementById('placeNextBtn');
-            const leftWrapper = document.getElementById('placeLeftWrapper');
-            const rightWrapper = document.getElementById('placeRightWrapper');
+            const previousDiffs = new Map();
 
-            function renderPlaceCarousel(withFade = false) {
-                const total = placePhotos.length;
-                const prevIndex = (currentPlaceIndex - 1 + total) % total;
-                const nextIndex = (currentPlaceIndex + 1) % total;
+            const SLIDE_TRANSITION = 'transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms cubic-bezier(0.16, 1, 0.3, 1)';
+            const DIM_TRANSITION = 'opacity 720ms cubic-bezier(0.16, 1, 0.3, 1)';
 
-                if (withFade) {
-                    currentImg.classList.add('opacity-60');
-                    setTimeout(() => {
-                        prevImg.src = placePhotos[prevIndex];
-                        currentImg.src = placePhotos[currentPlaceIndex];
-                        nextImg.src = placePhotos[nextIndex];
-                        currentImg.classList.remove('opacity-60');
-                    }, 120);
+            function signedOffset(index) {
+                let diff = index - currentPlaceIndex;
+                const half = Math.floor(total / 2);
+                if (diff > half) diff -= total;
+                if (diff < -half) diff += total;
+                return diff;
+            }
+
+            function applySlidePose(slide, diff, animate) {
+                const dimLayer = slide.querySelector('.place-dim');
+                const oldDiff = previousDiffs.get(slide);
+                const jumpedAcrossBack = oldDiff !== undefined && Math.abs(diff - oldDiff) > 2;
+                const shouldAnimate = animate && !jumpedAcrossBack;
+
+                slide.style.transition = shouldAnimate ? SLIDE_TRANSITION : 'none';
+                if (dimLayer) {
+                    dimLayer.style.transition = shouldAnimate ? DIM_TRANSITION : 'none';
+                }
+                previousDiffs.set(slide, diff);
+
+                if (diff === 0) {
+                    slide.style.visibility = 'visible';
+                    slide.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+                    slide.style.opacity = '1';
+                    slide.style.zIndex = '20';
+                    slide.style.cursor = 'default';
+                    slide.style.pointerEvents = 'auto';
+                    if (dimLayer) dimLayer.style.opacity = '0';
+                } else if (diff === -1 || diff === 1) {
+                    const shift = diff === -1 ? '-86%' : '86%';
+                    slide.style.visibility = 'visible';
+                    slide.style.transform = `translate3d(calc(-50% + ${shift}), -50%, 0) scale(0.78)`;
+                    slide.style.opacity = '1';
+                    slide.style.zIndex = '10';
+                    slide.style.cursor = 'pointer';
+                    slide.style.pointerEvents = 'auto';
+                    if (dimLayer) dimLayer.style.opacity = '0.5';
+                } else if (diff === -2 || diff === 2) {
+                    const shift = diff === -2 ? '-165%' : '165%';
+                    slide.style.visibility = 'visible';
+                    slide.style.transform = `translate3d(calc(-50% + ${shift}), -50%, 0) scale(0.68)`;
+                    slide.style.opacity = '0';
+                    slide.style.zIndex = '5';
+                    slide.style.pointerEvents = 'none';
+                    if (dimLayer) dimLayer.style.opacity = '0.55';
                 } else {
-                    prevImg.src = placePhotos[prevIndex];
-                    currentImg.src = placePhotos[currentPlaceIndex];
-                    nextImg.src = placePhotos[nextIndex];
+                    const shift = diff < 0 ? '-175%' : '175%';
+                    slide.style.visibility = 'hidden';
+                    slide.style.transform = `translate3d(calc(-50% + ${shift}), -50%, 0) scale(0.65)`;
+                    slide.style.opacity = '0';
+                    slide.style.zIndex = '1';
+                    slide.style.pointerEvents = 'none';
+                    if (dimLayer) dimLayer.style.opacity = '0.55';
                 }
             }
 
+            function renderPlaceCarousel(animate = true) {
+                placeSlides.forEach((slide, index) => {
+                    applySlidePose(slide, signedOffset(index), animate);
+                });
+            }
+
             function showPrevPlace() {
-                currentPlaceIndex = (currentPlaceIndex - 1 + placePhotos.length) % placePhotos.length;
+                currentPlaceIndex = (currentPlaceIndex - 1 + total) % total;
                 renderPlaceCarousel(true);
             }
 
             function showNextPlace() {
-                currentPlaceIndex = (currentPlaceIndex + 1) % placePhotos.length;
+                currentPlaceIndex = (currentPlaceIndex + 1) % total;
                 renderPlaceCarousel(true);
             }
 
-            prevBtn.addEventListener('click', (e) => {
+            prevBtn?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 showPrevPlace();
             });
 
-            nextBtn.addEventListener('click', (e) => {
+            nextBtn?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 showNextPlace();
             });
 
-            leftWrapper.addEventListener('click', showPrevPlace);
-            rightWrapper.addEventListener('click', showNextPlace);
+            placeSlides.forEach((slide, index) => {
+                slide.addEventListener('click', () => {
+                    const diff = signedOffset(index);
+                    if (diff === -1) showPrevPlace();
+                    else if (diff === 1) showNextPlace();
+                });
+            });
+
+            // Dukungan swipe sentuh di HP/tablet
+            let touchStartX = null;
+            placeStage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0]?.clientX ?? null;
+            }, { passive: true });
+            placeStage.addEventListener('touchend', (e) => {
+                if (touchStartX === null) return;
+                const diff = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    diff < 0 ? showNextPlace() : showPrevPlace();
+                }
+                touchStartX = null;
+            }, { passive: true });
 
             renderPlaceCarousel(false);
         }

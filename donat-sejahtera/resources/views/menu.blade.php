@@ -368,7 +368,7 @@
             const pricePos = isDrink ? 'right-0 bottom-1' : 'right-1 bottom-0';
 
             return `
-                <div class="border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none">
+                <div class="bg-[#F3E4CE] border-[1.5px] border-sejahtera rounded-[28px] px-5 py-6 text-center flex flex-col justify-between select-none shadow-[0_6px_14px_-4px_rgba(36,63,142,0.18)] hover:shadow-[0_10px_20px_-4px_rgba(36,63,142,0.24)] transition-shadow">
                     <div class="relative flex items-center justify-center mb-3 pt-1">
                         <img src="${item.img}" alt="${item.name}" loading="lazy" class="${imgClass}">
                         <span class="absolute ${pricePos} text-2xl md:text-3xl font-bold text-sejahtera rotate-6">
